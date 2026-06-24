@@ -1,0 +1,180 @@
+# ==================================================
+# 🚀 PROJETO COMPLETO - TODOS OS DESAFIOS
+# ==================================================
+
+# ======================================
+# 1. INVERSÃO DIGITAL DE SENHA
+# ======================================
+print("=== 1. INVERSÃO DIGITAL DE SENHA ===")
+
+def inverter_senha(senha: str) -> str:
+    nova_senha = ""
+    for digito in senha:
+        novo_digito = 9 - int(digito)
+        nova_senha += str(novo_digito)
+    return nova_senha
+
+senha_original = "4567"
+senha_invertida = inverter_senha(senha_original)
+print(f"Senha original: {senha_original}")
+print(f"Senha invertida: {senha_invertida}")
+print(f"Teste com '123': {inverter_senha('123')}\n")
+
+
+# ======================================
+# 2. CONVERSÃO DE LETRAS PARA CÓDIGO ASCII
+# ======================================
+print("=== 2. CÓDIGO ASCII DAS LETRAS ===")
+
+nome_contato = "bruno"
+for letra in nome_contato:
+    codigo_ascii = ord(letra)
+    print(f"Letra: '{letra}' → Código ASCII: {codigo_ascii}")
+print()
+
+
+# ======================================
+# 3. FUNÇÃO DE CODIFICAÇÃO MELHORADA
+# ======================================
+print("=== 3. FUNÇÃO CODIFICA MELHORADA ===")
+
+def codifica(texto: str, deslocamento: int = 3) -> str:
+    resultado = ""
+    for caractere in texto:
+        if 'a' <= caractere <= 'z':
+            codigo = ord(caractere) + deslocamento
+            if codigo > ord('z'):
+                codigo -= 26
+            resultado += chr(codigo)
+        elif 'A' <= caractere <= 'Z':
+            codigo = ord(caractere) + deslocamento
+            if codigo > ord('Z'):
+                codigo -= 26
+            resultado += chr(codigo)
+        elif '0' <= caractere <= '9':
+            codigo = ord(caractere) + deslocamento
+            if codigo > ord('9'):
+                codigo -= 10
+            resultado += chr(codigo)
+        else:
+            resultado += caractere
+    return resultado
+
+texto_teste = "Alura 2024!@#"
+texto_codificado = codifica(texto_teste)
+print(f"Texto original: {texto_teste}")
+print(f"Texto codificado: {texto_codificado}\n")
+
+
+# ======================================
+# 4. FUNÇÃO HASH E COLISÃO DE VALORES
+# ======================================
+print("=== 4. FUNÇÃO HASH E COLISÃO ===")
+
+def calcula_hash(palavra: str) -> int:
+    valor = 0
+    for letra in palavra:
+        valor += ord(letra)
+    return valor
+
+palavra1 = "roma"
+palavra2 = "amor"
+hash1 = calcula_hash(palavra1)
+hash2 = calcula_hash(palavra2)
+print(f"Palavra 1: {palavra1} → Hash: {hash1}")
+print(f"Palavra 2: {palavra2} → Hash: {hash2}")
+if hash1 == hash2:
+    print("✅ Mesmo valor de hash (colisão detectada)\n")
+
+
+# ======================================
+# 5. HASH COM MUDANÇA DE APENAS UMA LETRA
+# ======================================
+print("=== 5. ALTERAÇÃO DE UMA LETRA E HASH ===")
+
+palavra_a = "casa"
+palavra_b = "casa"[:-1] + "o"  # troca só a última letra
+hash_a = calcula_hash(palavra_a)
+hash_b = calcula_hash(palavra_b)
+
+print(f"Palavra 1: {palavra_a} → Hash: {hash_a}")
+print(f"Palavra 2: {palavra_b} → Hash: {hash_b}")
+print(f"Diferença no valor: {abs(hash_a - hash_b)}")
+print("ℹ️ Observação: Ao mudar apenas uma letra, o valor do hash muda, pois cada caractere tem um código ASCII diferente.\n")
+
+
+# ======================================
+# 6. SISTEMA DE LOGIN COM HASH
+# ======================================
+print("=== 6. SISTEMA DE LOGIN ===")
+
+# Dicionário com usuários e senhas JÁ em formato hash
+usuarios = {
+    "alice": calcula_hash("123"),
+    "bob": calcula_hash("456"),
+    "carla": calcula_hash("alura")
+}
+
+def login(usuario: str, senha: str) -> bool:
+    if usuario not in usuarios:
+        return False
+    return usuarios[usuario] == calcula_hash(senha)
+
+# Teste do sistema
+user = input("Digite seu usuário: ")
+senha = input("Digite sua senha: ")
+
+if login(user, senha):
+    print("✅ Login realizado com sucesso!")
+else:
+    print("❌ Usuário ou senha incorretos!")
+print()
+
+
+# ======================================
+# 7. GERAR COMBINAÇÕES DE SENHAS E CALCULAR HASH
+# ======================================
+print("=== 7. COMBINAÇÕES DE SENHAS E HASH ===")
+
+import itertools
+
+# Conjunto pequeno de caracteres para não demorar
+caracteres = "abc12"
+tamanho = 2  # senhas de 2 dígitos
+
+print(f"Gerando senhas de {tamanho} caracteres com: {caracteres}")
+for combinacao in itertools.product(caracteres, repeat=tamanho):
+    senha_gerada = "".join(combinacao)
+    hash_senha = calcula_hash(senha_gerada)
+    print(f"Senha: {senha_gerada} → Hash: {hash_senha}")
+print()
+
+
+# ======================================
+# 8. FORÇA BRUTA COM PROGRESSO
+# ======================================
+print("=== 8. FORÇA BRUTA E PROGRESSO ===")
+
+def forca_bruta(senha_alvo: str, max_tamanho: int = 3):
+    hash_alvo = calcula_hash(senha_alvo)
+    caracteres = "abcdef012345"
+    total_tentativas = 0
+
+    for tamanho in range(1, max_tamanho + 1):
+        print(f"\n🔍 Testando senhas com {tamanho} caractere(s)...")
+        for comb in itertools.product(caracteres, repeat=tamanho):
+            total_tentativas += 1
+            senha_teste = "".join(comb)
+            hash_teste = calcula_hash(senha_teste)
+
+            if hash_teste == hash_alvo:
+                print(f"✅ Senha encontrada: {senha_teste}")
+                print(f"Total de tentativas: {total_tentativas}")
+                return senha_teste
+
+    print(f"❌ Senha não encontrada em até {max_tamanho} caracteres.")
+    return None
+
+# Teste com senha curta
+senha_teste = "ab1"
+forca_bruta(senha_teste)
